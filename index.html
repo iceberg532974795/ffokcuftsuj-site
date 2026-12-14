@@ -192,18 +192,28 @@
       *,*::before,*::after { animation-duration: .01ms!important; animation-iteration-count: 1!important; scroll-behavior: auto!important; }
       .reveal { opacity: 1; transform: none; }
     }
-    .hero-text { min-width:0; pointer-events:none; }
-    .hero-text :is(.hero-copy,#replay) { pointer-events:auto; }
+    .hero { grid-template-columns: 51% 49%; }
+    .hero-text { position:relative; z-index:1; min-width:0; }
+    .hero h1 { font-size:min(6.5vw,79px); line-height:1.04; letter-spacing:-.025em; }
+    .hero h1 span { letter-spacing:-.01em; }
+    .hero-bottom { margin-top:30px; }
+    .hero-copy { max-width:510px; font-size:clamp(16px,1.36vw,18px); text-wrap:pretty; }
+    .hero .scroll-mark { position:absolute; bottom:9svh; right:0; }
     #horizon {
-      position:absolute; z-index:-1; width:min(45vw,620px); aspect-ratio:1.45;
-      left:min(1220px, calc(50% + 39vw)); top:50%; transform:translate(-50%,-50%); pointer-events:auto;
-      mask-image:radial-gradient(ellipse,#000 14%,transparent 67%);
-      -webkit-mask-image:radial-gradient(ellipse,#000 14%,transparent 67%);
+      width:148%; max-width:856px; aspect-ratio:1.38; justify-self:center;
+      mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);
+      -webkit-mask-image:radial-gradient(ellipse,#000 36%,transparent 72%);
     }
-    @media(max-width:820px){
-      #horizon{width:min(100%,460px);left:50%;top:78px;transform:translateX(-50%)}
-      .hero h1{font-size:min(13vw,64px)}
-      .hero{padding-top:clamp(210px,70vw,348px)}
+    @media(min-width:761px){
+      .hero.wrap { width:min(1300px,calc(100% - 40px)); }
+      #horizon { transform:translateX(min(2vw,30px)); }
+    }
+    @media(max-width:760px){
+      .hero { grid-template-columns:100%; align-content:center; padding:85px 0 46px; }
+      #horizon { grid-row:1; width:min(124%,60svh); }
+      .hero h1 { font-size:min(10.6vw,70px); margin-top:17px; }
+      .hero-bottom { margin-top:20px; }
+      .hero .eyebrow { font-size:10px; }
     }
     html.playing { overflow:hidden; }
     #infall { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; border:none; background:#000; overflow:hidden; }
@@ -212,7 +222,7 @@
     #infall canvas { display:block; width:100%; height:100%; }
     #infall button, #replay { color:#fff; font:13px system-ui; border:1px solid #ffffff38; background:#08080888; padding:11px 18px; border-radius:30px; cursor:pointer; letter-spacing:.08em; }
     #infall button { position:absolute; right:5vw; bottom:max(5vh,env(safe-area-inset-bottom)); }
-    #replay { position:absolute;bottom:24px;left:0; }
+    #replay { margin-top:24px; }
     #infall button:hover {border-color:white}
     #replay:hover { border-color:var(--cyan); color:var(--cyan); }
   
@@ -249,11 +259,11 @@
         <h1>Stay curious.<span>Keep moving.</span></h1>
         <div class="hero-bottom">
           <p class="hero-copy">你好，我是 Link。这里记录我正在做的事、认真想过的问题，以及在持续探索中慢慢成形的作品。</p>
-          <div class="scroll-mark">SCROLL TO EXPLORE</div>
         </div>
         <button id="replay">↻　重播开场</button>
       </div>
       <div id="horizon" aria-hidden="true"></div>
+      <div class="scroll-mark">SCROLL TO EXPLORE</div>
     </section>
 
     <section class="section wrap" id="explore">
